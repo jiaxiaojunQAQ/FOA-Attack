@@ -4,11 +4,11 @@ defaults:
   - _self_
 
 data:
-  batch_size: 10
-  num_samples: 1000
+  batch_size: 1
+  num_samples: 100
   output: "./sot_attack_output"
-  cle_data_path: "resources/images/bigscale"
-  tgt_data_path: "resources/images/target_images"
+  cle_data_path: "resources/images/bigscale_100"
+  tgt_data_path: "resources/images/target_images_100"
 
 optim:
   alpha: 1.0
@@ -16,6 +16,9 @@ optim:
   steps: 300 # 300
   use_mca: true
   num_crops: 5
+  mix: "adaptive"      # adaptive | fixed | multi_only | base_only
+  fixed_lambda: 0.5    # used when mix=fixed
+  batch_views: false   # true: the M + 1 views of a step go through each encoder as one batch (parallel)
 
 model:
   input_res: 224
@@ -35,7 +38,7 @@ blackbox:
   batch_size: 1
   timeout: 30
 
-attack: 'mifgsm' # [fgsm, mifgsm, pgd]
+attack: 'fgsm' # [fgsm, mifgsm, pgd]
 
 # Experiment seed (default 0; the ablation uses 0, 1, 2). null = leave PyTorch unseeded, as in the first runs.
 # Each (attack, seed) pair is written to its own folder: output/img/<attack>_seed<seed>_<hash>
